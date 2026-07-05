@@ -1,0 +1,28 @@
+{
+  "name": "yegane-natural",
+  "version": "1.0.0",
+  "description": "Yegane Natural — WhatsApp sipariş entegrasyonlu tek sayfalık e-ticaret vitrini",
+  "scripts": {
+    "fonts": "node tools/fetch-fonts.mjs",
+    "build": "node build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:41729/git/KageRon7/C-"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "lucide-react": "^1.23.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.1",
+    "simple-icons": "^16.25.0"
+  },
+  "private": true,
+  "type": "module"
+}
