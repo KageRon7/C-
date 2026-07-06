@@ -1,19 +1,21 @@
 # Yegane Natural — Tek Sayfalık E-Ticaret Vitrini
 
-Instagram'da butik ve organik konseptte hizmet veren **Yegane Natural** markası için
-React ile geliştirilmiş, mobil öncelikli, tek sayfalık vitrin sitesi. Sepet veya
-ödeme altyapısı yoktur; tüm siparişler her ürün kartındaki **"WhatsApp'tan Sipariş
-Ver"** butonuyla, ürün adını içeren hazır mesajla WhatsApp üzerinden alınır.
+Instagram'da hizmet veren **Yegane Natural** markası için React ile geliştirilmiş,
+mobil öncelikli, tek sayfalık vitrin sitesi. Marka; gıda mühendisi formülleriyle
+hazırlanan, Sağlık Bakanlığı bildirimli holistik aromaterapi ve doğal bakım
+ürünleri (dermokozmetik) sunar. Sepet veya ödeme altyapısı yoktur; tüm siparişler
+her ürün kartındaki **"WhatsApp'tan Sipariş Ver"** butonuyla, ürün adını içeren
+hazır mesajla WhatsApp üzerinden alınır.
 
 ## Özellikler
 
 - **React + lucide-react** ile bileşen tabanlı tek sayfa uygulaması
 - Her ürün için dinamik `wa.me` linki:
   `https://wa.me/905555555555?text=Merhaba, [Ürün Adı] isimli ürün hakkında bilgi almak ve sipariş vermek istiyorum.`
-- Toprak tonları + soft zeytin yeşili palet; başlıklarda Cormorant Garamond (serif),
-  metinlerde Figtree (sans-serif) — fontlar Türkçe karakter desteğiyle (latin-ext)
-  data-URI olarak gömülüdür, CDN gerekmez
-- Açık/koyu tema desteği (`prefers-color-scheme` + `data-theme` override)
+- Aydınlık ve ferah tek tema: kırık beyaz/açık krem zemin, antrasit metin,
+  amber şişe ve soft adaçayı yeşili vurgular; başlıklarda Cormorant Garamond
+  (serif), metinlerde Figtree (sans-serif) — fontlar Türkçe karakter desteğiyle
+  (latin-ext) data-URI olarak gömülüdür, CDN gerekmez
 - Tamamen responsive: tek kolon mobil → 3 kolonlu masaüstü grid
 - Çıktı **tek bir HTML dosyasıdır** — sunucu, framework veya CDN olmadan
   herhangi bir statik hosta yüklenebilir

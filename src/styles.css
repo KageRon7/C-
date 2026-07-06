@@ -1,98 +1,25 @@
 /* ————————————————————————————————
    Yegane Natural — tasarım token'ları
+   Tek tema: aydınlık, ferah, gün ışığı.
    ———————————————————————————————— */
 :root {
-  --bg: #f7f3eb;
-  --surface: #fdfbf5;
-  --sand: #ece5d4;
-  --line: #ddd3bf;
-  --ink: #35322b;
-  --muted: #7d7565;
-  --heading: #3e4a33;
-  --olive: #6c7f58;
-  --olive-deep: #4a5839;
-  --taba: #a3743f;
+  --bg: #fbf9f5;
+  --surface: #ffffff;
+  --panel: #f3efe7;
+  --line: #e8e1d4;
+  --ink: #34383b;
+  --muted: #7b776d;
+  --heading: #2e3234;
+  --amber: #b06c38;
+  --amber-deep: #92572a;
+  --sage: #7f9470;
+  --sage-deep: #5c7050;
+  --sage-light: #eaefe3;
   --wa: #1fa463;
   --wa-deep: #17854f;
-  --art-ink: #4a523c;
-  --tint-mix: 82%;
-  --header-bg: rgba(247, 243, 235, 0.86);
-  --footer-bg: #38432d;
-  --footer-ink: #efe9d8;
-  --footer-muted: #b7bd9f;
-  --footer-line: rgba(239, 233, 216, 0.16);
-  --focus: #4a5839;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #211f1a;
-    --surface: #2b2822;
-    --sand: #262420;
-    --line: #3d382e;
-    --ink: #e8e1d1;
-    --muted: #a49b87;
-    --heading: #d4dabf;
-    --olive: #93a87c;
-    --olive-deep: #aabf92;
-    --taba: #cfa06c;
-    --wa: #29b06c;
-    --wa-deep: #1f9157;
-    --art-ink: #d6dabf;
-    --tint-mix: 26%;
-    --header-bg: rgba(33, 31, 26, 0.86);
-    --footer-bg: #1a1e14;
-    --footer-ink: #e8e1d1;
-    --footer-muted: #9aa084;
-    --footer-line: rgba(232, 225, 209, 0.14);
-    --focus: #aabf92;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #211f1a;
-  --surface: #2b2822;
-  --sand: #262420;
-  --line: #3d382e;
-  --ink: #e8e1d1;
-  --muted: #a49b87;
-  --heading: #d4dabf;
-  --olive: #93a87c;
-  --olive-deep: #aabf92;
-  --taba: #cfa06c;
-  --wa: #29b06c;
-  --wa-deep: #1f9157;
-  --art-ink: #d6dabf;
-  --tint-mix: 26%;
-  --header-bg: rgba(33, 31, 26, 0.86);
-  --footer-bg: #1a1e14;
-  --footer-ink: #e8e1d1;
-  --footer-muted: #9aa084;
-  --footer-line: rgba(232, 225, 209, 0.14);
-  --focus: #aabf92;
-}
-
-:root[data-theme="light"] {
-  --bg: #f7f3eb;
-  --surface: #fdfbf5;
-  --sand: #ece5d4;
-  --line: #ddd3bf;
-  --ink: #35322b;
-  --muted: #7d7565;
-  --heading: #3e4a33;
-  --olive: #6c7f58;
-  --olive-deep: #4a5839;
-  --taba: #a3743f;
-  --wa: #1fa463;
-  --wa-deep: #17854f;
-  --art-ink: #4a523c;
-  --tint-mix: 82%;
-  --header-bg: rgba(247, 243, 235, 0.86);
-  --footer-bg: #38432d;
-  --footer-ink: #efe9d8;
-  --footer-muted: #b7bd9f;
-  --footer-line: rgba(239, 233, 216, 0.16);
-  --focus: #4a5839;
+  --art-ink: #8a6240;
+  --header-bg: rgba(251, 249, 245, 0.88);
+  --focus: #92572a;
 }
 
 /* ———— Temel ———— */
@@ -123,7 +50,7 @@ p {
 }
 
 a {
-  color: var(--olive-deep);
+  color: var(--sage-deep);
   text-decoration: none;
 }
 
@@ -144,7 +71,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--taba);
+  color: var(--amber);
 }
 
 /* ———— Üst bar ———— */
@@ -176,7 +103,7 @@ a {
 }
 
 .wordmark svg {
-  color: var(--olive);
+  color: var(--sage);
 }
 
 .header-nav {
@@ -193,7 +120,7 @@ a {
 
 .header-nav .icon-link {
   display: inline-flex;
-  color: var(--olive-deep);
+  color: var(--amber);
 }
 
 /* ———— Hero ———— */
@@ -201,8 +128,8 @@ a {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(90% 70% at 82% 8%, color-mix(in oklab, var(--olive) 16%, transparent), transparent 70%),
-    radial-gradient(70% 60% at 8% 90%, color-mix(in oklab, var(--taba) 12%, transparent), transparent 70%),
+    radial-gradient(90% 70% at 82% 8%, color-mix(in oklab, var(--sage) 13%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 8% 90%, color-mix(in oklab, var(--amber) 9%, transparent), transparent 70%),
     var(--bg);
 }
 
@@ -212,10 +139,10 @@ a {
   bottom: -20px;
   width: min(44vw, 420px);
   fill: none;
-  stroke: var(--olive);
+  stroke: var(--sage);
   stroke-width: 1.4;
   stroke-linecap: round;
-  opacity: 0.38;
+  opacity: 0.35;
   pointer-events: none;
 }
 
@@ -232,7 +159,7 @@ a {
 .hero h1 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 500;
-  font-size: clamp(2.5rem, 8vw, 4.3rem);
+  font-size: clamp(2.5rem, 8vw, 4.2rem);
   line-height: 1.08;
   color: var(--heading);
   text-wrap: balance;
@@ -240,7 +167,7 @@ a {
 
 .hero h1 em {
   font-style: italic;
-  color: var(--taba);
+  color: var(--amber);
 }
 
 .lede {
@@ -263,31 +190,19 @@ a {
   gap: 9px;
   padding: 14px 26px;
   border-radius: 999px;
-  background: var(--olive);
-  color: #f9f6ee;
+  background: var(--amber);
+  color: #fdfaf5;
   font-weight: 600;
   font-size: 15px;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .btn:hover {
-  background: var(--olive-deep);
+  background: var(--amber-deep);
 }
 
 .btn:active {
   transform: scale(0.98);
-}
-
-:root[data-theme="dark"] .btn,
-:root[data-theme="dark"] .btn:hover {
-  color: #1c1a15;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .btn,
-  :root:not([data-theme="light"]) .btn:hover {
-    color: #1c1a15;
-  }
 }
 
 .ghost-link {
@@ -301,13 +216,13 @@ a {
 }
 
 .ghost-link:hover {
-  color: var(--taba);
+  color: var(--amber);
 }
 
-/* ———— Değerler şeridi ———— */
+/* ———— Güven şeridi ———— */
 .values {
   border-block: 1px solid var(--line);
-  background: var(--sand);
+  background: var(--surface);
 }
 
 .values-grid {
@@ -325,16 +240,20 @@ a {
 
 .value > svg {
   flex: none;
-  width: 26px;
-  height: 26px;
-  margin-top: 2px;
-  color: var(--olive);
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 11px;
+  border-radius: 999px;
+  background: var(--sage-light);
+  color: var(--sage-deep);
 }
 
 .value h3 {
   font-size: 15px;
   font-weight: 600;
   color: var(--heading);
+  margin-top: 2px;
 }
 
 .value p {
@@ -372,8 +291,8 @@ a {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 24px;
 }
 
 .card {
@@ -388,7 +307,7 @@ a {
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px -22px color-mix(in oklab, var(--olive-deep) 45%, transparent);
+  box-shadow: 0 18px 40px -22px color-mix(in oklab, var(--amber-deep) 40%, transparent);
 }
 
 .card-art {
@@ -396,8 +315,8 @@ a {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(75% 75% at 50% 36%, color-mix(in oklab, var(--surface) 34%, transparent), transparent 72%),
-    color-mix(in oklab, var(--tint) var(--tint-mix), var(--surface));
+    radial-gradient(75% 75% at 50% 36%, color-mix(in oklab, #ffffff 40%, transparent), transparent 72%),
+    color-mix(in oklab, var(--tint) 80%, #ffffff);
 }
 
 .card-art svg {
@@ -430,7 +349,7 @@ a {
 .card-body h3 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
-  font-size: 24px;
+  font-size: 23px;
   line-height: 1.2;
   color: var(--heading);
 }
@@ -452,7 +371,7 @@ a {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 27px;
   font-weight: 600;
-  color: var(--taba);
+  color: var(--amber);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -465,15 +384,20 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   margin-top: 10px;
-  padding: 13px 18px;
+  padding: 13px 10px;
   border-radius: 999px;
   background: var(--wa);
   color: #ffffff;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
   transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.wa-btn svg {
+  flex: none;
 }
 
 .wa-btn:hover {
@@ -484,9 +408,9 @@ a {
   transform: scale(0.98);
 }
 
-/* ———— Hikaye ———— */
+/* ———— Yaklaşımımız ———— */
 .story {
-  background: var(--sand);
+  background: var(--sage-light);
   border-block: 1px solid var(--line);
 }
 
@@ -513,13 +437,14 @@ a {
 .signature {
   font-size: 14px;
   letter-spacing: 0.04em;
-  color: var(--taba);
+  color: var(--amber);
 }
 
 /* ———— Footer ———— */
 .site-footer {
-  background: var(--footer-bg);
-  color: var(--footer-ink);
+  background: var(--panel);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .footer-grid {
@@ -540,13 +465,14 @@ a {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 26px;
   font-weight: 600;
+  color: var(--heading);
   margin-bottom: 12px;
 }
 
 .footer-brand > p:last-child {
   font-size: 14.5px;
   line-height: 1.7;
-  color: var(--footer-muted);
+  color: var(--muted);
   max-width: 30em;
 }
 
@@ -561,7 +487,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--footer-muted);
+  color: var(--muted);
   margin-bottom: 4px;
 }
 
@@ -571,16 +497,16 @@ a {
   align-items: center;
   gap: 10px;
   font-size: 14.5px;
-  color: var(--footer-ink);
-  transition: opacity 0.2s ease;
+  color: var(--ink);
+  transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-  opacity: 0.75;
+  color: var(--amber);
 }
 
 .footer-place {
-  color: var(--footer-muted);
+  color: var(--muted);
 }
 
 .footer-bottom {
@@ -589,9 +515,9 @@ a {
   justify-content: space-between;
   gap: 8px;
   padding-block: 20px;
-  border-top: 1px solid var(--footer-line);
+  border-top: 1px solid var(--line);
   font-size: 12.5px;
-  color: var(--footer-muted);
+  color: var(--muted);
 }
 
 /* ———— Görünme animasyonu ———— */

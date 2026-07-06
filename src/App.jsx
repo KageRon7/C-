@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Leaf, Sprout, HeartHandshake, ArrowDown, MapPin } from "lucide-react";
+import { Leaf, Microscope, ScrollText, ArrowDown, MapPin } from "lucide-react";
 import { WHATSAPP_PATH, INSTAGRAM_PATH } from "./brand-icons.js";
 import {
   products,
@@ -21,70 +21,57 @@ const InstagramIcon = ({ size = 18 }) => (
   </svg>
 );
 
-/* Botanik çizgi illüstrasyonlar — her ürün için basit, elde çizilmiş hissi veren formlar */
+/* Ürün illüstrasyonları — amber şişe estetiğinde, ince çizgisel formlar */
 function ProductArt({ kind }) {
   const art = {
-    soap: (
+    /* damlalıklı amber şişe + babchi yaprağı ve tohumları */
+    bakuchiol: (
       <>
-        <rect x="32" y="52" width="56" height="34" rx="9" />
-        <ellipse cx="60" cy="69" rx="17" ry="9" />
-        <path d="M54 70 C57 65 63 64 67 66 C65 70 59 72 54 70 Z" />
-        <circle cx="82" cy="42" r="5" />
-        <circle cx="92" cy="33" r="3" />
-        <circle cx="73" cy="35" r="2.2" />
+        <rect x="46" y="46" width="28" height="48" rx="7" />
+        <rect x="52" y="34" width="16" height="12" rx="3" />
+        <path d="M60 52 v20" />
+        <path d="M60 76 C62 79 63.5 81 63.5 83 A3.5 3.5 0 1 1 56.5 83 C56.5 81 58 79 60 76 Z" />
+        <path d="M46 66 h28" />
+        <path d="M90 78 C84 74 81 68 82 61 C89 63 92 70 90 78 Z" />
+        <path d="M90 78 C90 68 92 58 96 50" />
+        <circle className="dot" cx="86" cy="46" r="2.2" />
+        <circle className="dot" cx="93" cy="42" r="2.2" />
       </>
     ),
-    lavender: (
+    /* amber şişe + portakal dilimi */
+    vitc: (
       <>
-        <rect x="42" y="56" width="26" height="38" rx="6" />
-        <path d="M49 56 v-8 h12 v8" />
-        <rect x="47" y="40" width="16" height="8" rx="2.5" />
-        <path d="M42 75 h26" />
-        <path d="M86 94 C86 78 88 66 92 52" />
-        <path d="M86 80 C80 76 76 70 77 63 C83 65 87 72 86 80 Z" />
-        <circle className="dot" cx="92" cy="50" r="2.6" />
-        <circle className="dot" cx="88" cy="44" r="2.6" />
-        <circle className="dot" cx="96" cy="44" r="2.6" />
-        <circle className="dot" cx="90" cy="38" r="2.6" />
-        <circle className="dot" cx="94" cy="32" r="2.6" />
+        <rect x="42" y="48" width="26" height="46" rx="7" />
+        <rect x="48" y="36" width="14" height="12" rx="3" />
+        <path d="M42 69 h26" />
+        <circle cx="90" cy="42" r="13" />
+        <path d="M90 29 v26 M77 42 h26 M80.8 32.8 l18.4 18.4 M99.2 32.8 l-18.4 18.4" />
       </>
     ),
-    serum: (
+    /* merhem kavanozu + aynısefa (calendula) çiçeği */
+    salve: (
       <>
-        <rect x="46" y="52" width="24" height="42" rx="6" />
-        <path d="M46 72 h24" />
-        <rect x="52" y="42" width="12" height="10" rx="2.5" />
-        <circle cx="58" cy="34" r="7" />
-        <path d="M86 55 C90.5 61.5 93 65.5 93 69 A7.5 7.5 0 1 1 78 69 C78 65.5 81 61.5 86 55 Z" />
+        <rect x="40" y="60" width="40" height="30" rx="8" />
+        <rect x="37" y="50" width="46" height="12" rx="5" />
+        <circle cx="92" cy="34" r="4" />
+        <circle className="dot" cx="101" cy="34" r="2.7" />
+        <circle className="dot" cx="98.4" cy="40.4" r="2.7" />
+        <circle className="dot" cx="92" cy="43" r="2.7" />
+        <circle className="dot" cx="85.6" cy="40.4" r="2.7" />
+        <circle className="dot" cx="83" cy="34" r="2.7" />
+        <circle className="dot" cx="85.6" cy="27.6" r="2.7" />
+        <circle className="dot" cx="92" cy="25" r="2.7" />
+        <circle className="dot" cx="98.4" cy="27.6" r="2.7" />
       </>
     ),
-    cream: (
+    /* krem tüpü + güneş */
+    spf: (
       <>
-        <rect x="40" y="58" width="40" height="32" rx="8" />
-        <rect x="37" y="48" width="46" height="12" rx="5" />
-        <path d="M60 40 C60 34 62 30 66 26" />
-        <path d="M60 37 C54 35 50.5 30.5 51 25 C57 26.5 60.5 31 60 37 Z" />
-        <path d="M63 31 C67.5 28 72.5 27.5 76 29.5 C73 33.5 66.5 34 63 31 Z" />
-      </>
-    ),
-    rose: (
-      <>
-        <rect x="44" y="52" width="30" height="42" rx="7" />
-        <rect x="52" y="42" width="14" height="10" rx="3" />
-        <path d="M44 71 h30" />
-        <circle cx="92" cy="40" r="9" />
-        <path d="M92 40 a4.5 4.5 0 1 1 -4.5 -4.5" />
-        <path d="M92 49 C90 58 88 63 84 69" />
-        <path d="M87 60 C91.5 57.5 97 58.5 100 62 C96 66 89.5 65 87 60 Z" />
-      </>
-    ),
-    balm: (
-      <>
-        <rect x="42" y="64" width="36" height="22" rx="7" />
-        <rect x="39" y="56" width="42" height="10" rx="5" />
-        <path d="M84 50 C84 43 88 37 94 33" />
-        <path d="M84 46 C79 44 76 40 76 35 C81 36 84 40 84 46 Z" />
-        <path d="M88 39 C92 36 96 35 99 36 C97 40.5 91.5 41.5 88 39 Z" />
+        <rect x="44" y="50" width="28" height="42" rx="6" />
+        <rect x="49" y="42" width="18" height="8" rx="3" />
+        <path d="M44 70 h28" />
+        <circle cx="92" cy="36" r="8" />
+        <path d="M92 24 v-5 M92 48 v5 M80 36 h-5 M104 36 h5 M83.5 27.5 l-3.5 -3.5 M100.5 44.5 l3.5 3.5 M100.5 27.5 l3.5 -3.5 M83.5 44.5 l-3.5 3.5" />
       </>
     ),
   }[kind];
@@ -192,13 +179,13 @@ export default function App() {
         <section className="hero">
           <Branch />
           <div className="container hero-inner">
-            <p className="eyebrow">El Yapımı &bull; Organik &bull; Küçük Parti</p>
+            <p className="eyebrow">Holistik Aromaterapi &bull; Temiz İçerik &bull; Dermokozmetik</p>
             <h1>
-              Doğanın saflığı, evinize gelen <em>güzellik</em>.
+              Bitkilerin gücü, mühendislik uzmanlığıyla <em>cildinizde</em>.
             </h1>
             <p className="lede">
-              Yegane Natural&rsquo;da her ürün; Isparta&rsquo;nın gülünden, lavantasından ve
-              sızma zeytinyağından, elde ve küçük partiler halinde hazırlanır.
+              Gıda mühendisi formülleriyle hazırlanan, Sağlık Bakanlığı bildirimli
+              holistik aromaterapi ve doğal bakım ürünleri.
             </p>
             <div className="hero-actions">
               <a className="btn" href="#urunler">
@@ -218,27 +205,27 @@ export default function App() {
           </div>
         </section>
 
-        <section className="values" aria-label="Değerlerimiz">
+        <section className="values" aria-label="Neden Yegane Natural">
           <div className="container values-grid">
             <div className="value reveal">
               <Leaf aria-hidden="true" />
               <div>
-                <h3>%100 Doğal İçerik</h3>
+                <h3>Temiz İçerik</h3>
                 <p>Paraben, silikon ve yapay koku içermez.</p>
               </div>
             </div>
             <div className="value reveal">
-              <HeartHandshake aria-hidden="true" />
+              <Microscope aria-hidden="true" />
               <div>
-                <h3>Elde Hazırlanır</h3>
-                <p>Küçük partiler; her sipariş taze üretim.</p>
+                <h3>Uzman Formül</h3>
+                <p>Gıda mühendisi tarafından özenle geliştirilir.</p>
               </div>
             </div>
             <div className="value reveal">
-              <Sprout aria-hidden="true" />
+              <ScrollText aria-hidden="true" />
               <div>
-                <h3>Yerel Hammadde</h3>
-                <p>Gül, lavanta ve zeytinyağı yerel üreticiden.</p>
+                <h3>Güvenilir Bakım</h3>
+                <p>Tüm ürünlerimiz Sağlık Bakanlığı bildirimlidir.</p>
               </div>
             </div>
           </div>
@@ -247,8 +234,8 @@ export default function App() {
         <section className="catalog" id="urunler">
           <div className="container">
             <header className="section-head reveal">
-              <p className="eyebrow">Vitrin</p>
-              <h2>Doğal Bakım Koleksiyonu</h2>
+              <p className="eyebrow">Ürünler</p>
+              <h2>Bitkisel Aktif Bakım</h2>
               <p className="section-note">
                 Siparişler WhatsApp üzerinden alınır; kargo Türkiye geneline gönderilir.
               </p>
@@ -263,12 +250,12 @@ export default function App() {
 
         <section className="story">
           <div className="container story-inner reveal">
-            <p className="eyebrow">Hikayemiz</p>
+            <p className="eyebrow">Yaklaşımımız</p>
             <blockquote>
-              &ldquo;Her kavanoz, her kalıp sabun; mutfağımızdaki bakır kazanda,
-              aceleye getirilmeden, tek tek elde hazırlanır.&rdquo;
+              &ldquo;Her formül; bitkinin gücünü, gıda mühendisliğinin ölçülülüğü ve
+              holistik aromaterapinin dengesiyle buluşturur.&rdquo;
             </blockquote>
-            <p className="signature">&mdash; Yegane, kurucu</p>
+            <p className="signature">&mdash; Yegane, Gıda Mühendisi &amp; Kurucu</p>
           </div>
         </section>
       </main>
@@ -278,9 +265,9 @@ export default function App() {
           <div className="footer-brand">
             <p className="footer-wordmark">Yegane Natural</p>
             <p>
-              Isparta&rsquo;da küçük bir atölyede doğduk. Tariflerimiz aile mirası,
-              içeriklerimiz mevsiminde ve yerel üreticiden. Doğadan gelen, elde
-              hazırlanan bakım.
+              Holistik aromaterapi yaklaşımıyla, gıda mühendisi formülleriyle
+              geliştirilen ve Sağlık Bakanlığı bildirimli doğal bakım ürünleri
+              üretiyoruz. Temiz içerik, şeffaf üretim.
             </p>
           </div>
           <div className="footer-links">
@@ -300,7 +287,7 @@ export default function App() {
           </div>
         </div>
         <div className="container footer-bottom">
-          <p>&copy; 2026 Yegane Natural &middot; El yapımı doğal bakım</p>
+          <p>&copy; 2026 Yegane Natural &middot; Doğal dermokozmetik</p>
           <p>Siparişler yalnızca WhatsApp ve Instagram DM üzerinden alınır.</p>
         </div>
       </footer>
