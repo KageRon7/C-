@@ -44,3 +44,9 @@ Fontları yeniden indirmek gerekirse: `npm run fonts` (`src/fonts.css` dosyasın
 
 Değişiklikten sonra `npm run build` çalıştırıp `dist/index.html` dosyasını yeniden
 yayınlamak yeterlidir.
+
+## Ticimax Ana Sayfa Mimarisi
+
+Markanın Ticimax altyapısına taşınacak tam kapsamlı e-ticaret ana sayfası için
+hazırlanan wireframe planı, stil rehberi ve modüler Tailwind iskeleti
+[`ticimax/`](ticimax/README.md) klasöründedir.

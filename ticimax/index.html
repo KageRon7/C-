@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YEGANENATURAL — El Yapımı Doğal Kozmetik & Aromaterapi</title>
+  <meta name="description" content="Tamamen el yapımı, doğal içerikli cilt bakımı, doğal parfüm, merhem ve aromaterapi ürünleri. Küçük partilerle taze üretim.">
+
+  <!-- Fontlar: Fraunces (başlık) + Figtree (metin) — latin-ext = Türkçe karakter desteği -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (Play CDN — geliştirme/önizleme için. Üretimde derlenmiş CSS kullanın, bkz. README) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            krem:    '#FAF6EF',   // ana zemin
+            bej:     '#EAE0CF',   // yardımcı zemin / çerçeve
+            adacayi: { DEFAULT: '#7C8A6E', koyu: '#5F6D53', acik: '#EEF1E8' }, // birincil
+            toprak:  { DEFAULT: '#B67B4F', koyu: '#9A6540' },                  // vurgu
+            komur:   '#3E3830',   // metin + koyu zeminler
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans:  ['"Figtree"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ─── Topbar kayan yazı (marquee) ─────────────────────────────── */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; } /* kodu okuyabilsin */
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ─── Görsel placeholder'ları ─────────────────────────────────────
+       Gerçek ürün/banner görselleri hazır olana dek zarif bir boşluk
+       tutucu: paletten degrade + düşük opasiteli botanik filigran.
+       Gerçek görsel eklerken bu div'i <img> ile değiştirmeniz yeterli. */
+    .ph {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(140deg, var(--ph-a, #EEF1E8), var(--ph-b, #D7DEC9));
+    }
+    .ph::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%233E3830' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M32 58V16'/%3E%3Cpath d='M32 30C24 28 19 22 18 14c8 1 13 7 14 16Z'/%3E%3Cpath d='M32 30c8-2 13-8 14-16-8 1-13 7-14 16Z'/%3E%3Cpath d='M32 44c-7-2-11-7-12-14 7 1 11 6 12 14Z'/%3E%3Cpath d='M32 44c7-2 11-7 12-14-7 1-11 6-12 14Z'/%3E%3C/svg%3E") center / 34% no-repeat;
+    }
+    .ph--sage  { --ph-a: #EEF1E8; --ph-b: #D3DCC4; }
+    .ph--sand  { --ph-a: #F5EEE0; --ph-b: #E2D2B4; }
+    .ph--clay  { --ph-a: #F2E5D7; --ph-b: #DFC0A4; }
+    .ph--cream { --ph-a: #FAF6EF; --ph-b: #E8DFCB; }
+    .ph--hero  { --ph-a: #E9E7D9; --ph-b: #C9D2B8; }
+    .ph--hero::after { background-size: 22%; opacity: .12; }
+
+    /* Yatay kaydırma şeritlerinde kaydırma çubuğunu gizle (mobil vitrin) */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-krem font-sans text-komur antialiased">
+
+<a href="#ana-icerik" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-adacayi focus:text-krem focus:px-4 focus:py-2">İçeriğe atla</a>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 1 • TOPBAR — Kayan Duyuru Bandı
+     Ticimax karşılığı: "Kayan Yazı / Duyuru Modülü" (tasarım > üst blok)
+     Not: Metinler iki kez tekrarlanır; -%50 kaydırma ile kesintisiz
+     döngü sağlanır. İkinci kopya ekran okuyuculardan gizlidir.
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="topbar" class="overflow-hidden bg-komur text-krem/90">
+  <div class="marquee-track py-2.5 text-[13px] tracking-wide">
+    <!-- Kopya 1 -->
+    <div class="flex shrink-0 items-center">
+      <span class="mx-10 flex items-center gap-2">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h-2v-11a1 1 0 0 1 1-1h9v12m-8 0h8m4 0h2v-6h-6m0-3h4l2 3"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+        Kargo günlerimiz Salı ve Perşembe günleri.
+      </span>
+      <span class="text-adacayi">✦</span>
+      <span class="mx-10">2500 TL üzeri alışverişlere kargo ücretsizdir.</span>
+      <span class="text-adacayi">✦</span>
+      <span class="mx-10">İlk alışverişe özel %10 indirim kodu: <strong class="ml-1 font-bold tracking-widest text-toprak">SARE10</strong></span>
+      <span class="text-adacayi">✦</span>
+    </div>
+    <!-- Kopya 2 (kesintisiz döngü için) -->
+    <div class="flex shrink-0 items-center" aria-hidden="true">
+      <span class="mx-10">Kargo günlerimiz Salı ve Perşembe günleri.</span>
+      <span class="text-adacayi">✦</span>
+      <span class="mx-10">2500 TL üzeri alışverişlere kargo ücretsizdir.</span>
+      <span class="text-adacayi">✦</span>
+      <span class="mx-10">İlk alışverişe özel %10 indirim kodu: <strong class="ml-1 font-bold tracking-widest text-toprak">SARE10</strong></span>
+      <span class="text-adacayi">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 2 • HEADER — Logo + Menü + İkonlar
+     Ticimax karşılığı: Header şablonu + "Menü Yönetimi"
+     Menü maddeleri sabittir; Ticimax menü yönetiminde birebir bu 8
+     kategori tanımlanmalıdır.
+     ══════════════════════════════════════════════════════════════════ -->
+<header id="header" class="sticky top-0 z-50 border-b border-bej bg-krem/95 backdrop-blur">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+
+    <!-- Üst satır: hamburger / logo / ikonlar -->
+    <div class="flex h-16 items-center justify-between lg:h-20">
+      <!-- Mobil menü butonu -->
+      <button id="menu-btn" class="-ml-2 p-2 lg:hidden" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <!-- Logo (metin bazlı; logo görseli hazır olunca <img> ile değiştirin) -->
+      <a href="#" class="font-serif text-xl tracking-[0.18em] sm:text-2xl lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+        YEGANE<span class="text-adacayi">NATURAL</span>
+      </a>
+
+      <!-- Sağ ikonlar -->
+      <div class="flex items-center gap-1 sm:gap-3">
+        <button class="hidden p-2 transition-colors hover:text-adacayi sm:block" aria-label="Ara">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a href="#" class="hidden p-2 transition-colors hover:text-adacayi sm:block" aria-label="Hesabım">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg>
+        </a>
+        <a href="#" class="relative p-2 transition-colors hover:text-adacayi" aria-label="Sepetim, 2 ürün">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-toprak px-1 text-[10px] font-bold text-krem">2</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Alt satır: desktop menü (yalnızca bu 8 madde) -->
+    <nav class="hidden justify-center lg:flex" aria-label="Ana menü">
+      <ul class="flex items-center gap-8 pb-4 text-[13.5px] font-medium tracking-wide">
+        <li><a href="#" class="border-b-2 border-adacayi pb-1">Ana Sayfa</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Tüm ürünler</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Cilt bakımı</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Vücut bakımı</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Anne-bebek ürünleri</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Hidrosoller / Tonikler</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Doğal Parfümler</a></li>
+        <li><a href="#" class="border-b-2 border-transparent pb-1 transition-colors hover:border-adacayi hover:text-adacayi-koyu">Merhemler ve balsamlar</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Mobil çekmece menü -->
+  <div id="mobil-menu" class="hidden border-t border-bej bg-krem lg:hidden">
+    <nav aria-label="Mobil menü">
+      <ul class="divide-y divide-bej px-6 py-2 text-[15px] font-medium">
+        <li><a href="#" class="block py-3.5">Ana Sayfa</a></li>
+        <li><a href="#" class="block py-3.5">Tüm ürünler</a></li>
+        <li><a href="#" class="block py-3.5">Cilt bakımı</a></li>
+        <li><a href="#" class="block py-3.5">Vücut bakımı</a></li>
+        <li><a href="#" class="block py-3.5">Anne-bebek ürünleri</a></li>
+        <li><a href="#" class="block py-3.5">Hidrosoller / Tonikler</a></li>
+        <li><a href="#" class="block py-3.5">Doğal Parfümler</a></li>
+        <li><a href="#" class="block py-3.5">Merhemler ve balsamlar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="ana-icerik">
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 3 • HERO — "Doğal Parfümler" Banner + Güven Şeridi
+     Ticimax karşılığı: "Banner / Slider Modülü" (tam genişlik)
+     Önerilen görsel: 2400×1200px WebP — keten zemin, amber parfüm
+     şişesi, kuru çiçek/dal öğeleri, doğal gün ışığı.
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="relative">
+    <!-- Banner görseli (placeholder — gerçek görselle değiştirin) -->
+    <div class="ph ph--hero absolute inset-0" role="img" aria-label="Botanik öğelerle süslenmiş el yapımı doğal parfüm şişesi"></div>
+
+    <!-- Metin bloğu -->
+    <div class="relative mx-auto flex min-h-[560px] max-w-7xl items-center px-4 py-20 sm:px-6 lg:min-h-[640px]">
+      <div class="max-w-xl">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-adacayi-koyu">Yeni Koleksiyon • Doğal Parfümler</p>
+        <h1 class="font-serif text-4xl font-medium leading-[1.15] sm:text-5xl lg:text-[52px]">
+          Tenine İyi Gelen Koku: Doğadan Damıtılmış El Yapımı Parfümler
+        </h1>
+        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-komur/75">
+          Sentetik esans yok; yalnızca çiçekler, bitkiler ve küçük partiler hâlinde taze üretim.
+        </p>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a href="#parfum-sprey" class="inline-flex items-center justify-center rounded-xl bg-adacayi px-8 py-3.5 text-[15px] font-semibold text-krem transition-colors hover:bg-adacayi-koyu">
+            Doğal Parfümleri Keşfet
+          </a>
+          <a href="#cok-satanlar" class="inline-flex items-center justify-center gap-1.5 text-[15px] font-medium text-komur/80 transition-colors hover:text-adacayi-koyu">
+            Tüm Ürünleri Gör
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Güven şeridi (hero modülünün parçası) -->
+  <div class="border-y border-bej bg-krem">
+    <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-3 px-4 py-4 text-[13px] font-medium text-komur/75 sm:px-6 lg:grid-cols-4 lg:text-center">
+      <li class="flex items-center gap-2 lg:justify-center"><span class="text-adacayi">✓</span> %100 El Yapımı Üretim</li>
+      <li class="flex items-center gap-2 lg:justify-center"><span class="text-adacayi">✓</span> Doğal &amp; Bitkisel İçerik</li>
+      <li class="flex items-center gap-2 lg:justify-center"><span class="text-adacayi">✓</span> Salı &amp; Perşembe Günleri Kargo</li>
+      <li class="flex items-center gap-2 lg:justify-center"><span class="text-adacayi">✓</span> Güvenli Ödeme</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 4 • ALT KATEGORİ VİTRİNİ — 5 Görsel Blok
+     Ticimax karşılığı: "Kategori Banner / Vitrin Modülü"
+     Görseller: 800×1000px (4:5). Sıra sabittir. Mobilde yatay kaydırma.
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="kategori-vitrini" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+  <div class="mb-10 text-center">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-adacayi-koyu">Kategoriler</p>
+    <h2 class="font-serif text-3xl font-medium sm:text-4xl">Ne Aramıştınız?</h2>
+  </div>
+
+  <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">
+    <!-- 1. Güneş koruyucu -->
+    <a href="#" class="group w-[62vw] shrink-0 snap-start sm:w-[40vw] lg:w-auto">
+      <div class="ph ph--sand aspect-[4/5] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Güneş koruyucu ürün görseli"></div>
+      <div class="mt-3 flex items-center justify-between px-1">
+        <h3 class="text-[15px] font-semibold">Güneş koruyucu</h3>
+        <span class="text-sm text-adacayi-koyu transition-transform group-hover:translate-x-1">→</span>
+      </div>
+    </a>
+    <!-- 2. Cilt bakım setleri -->
+    <a href="#" class="group w-[62vw] shrink-0 snap-start sm:w-[40vw] lg:w-auto">
+      <div class="ph ph--sage aspect-[4/5] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Cilt bakım seti görseli"></div>
+      <div class="mt-3 flex items-center justify-between px-1">
+        <h3 class="text-[15px] font-semibold">Cilt bakım setleri</h3>
+        <span class="text-sm text-adacayi-koyu transition-transform group-hover:translate-x-1">→</span>
+      </div>
+    </a>
+    <!-- 3. Deodorantlar -->
+    <a href="#" class="group w-[62vw] shrink-0 snap-start sm:w-[40vw] lg:w-auto">
+      <div class="ph ph--cream aspect-[4/5] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Doğal deodorant görseli"></div>
+      <div class="mt-3 flex items-center justify-between px-1">
+        <h3 class="text-[15px] font-semibold">Deodorantlar</h3>
+        <span class="text-sm text-adacayi-koyu transition-transform group-hover:translate-x-1">→</span>
+      </div>
+    </a>
+    <!-- 4. Doğal parfümler -->
+    <a href="#" class="group w-[62vw] shrink-0 snap-start sm:w-[40vw] lg:w-auto">
+      <div class="ph ph--clay aspect-[4/5] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Doğal parfüm görseli"></div>
+      <div class="mt-3 flex items-center justify-between px-1">
+        <h3 class="text-[15px] font-semibold">Doğal parfümler</h3>
+        <span class="text-sm text-adacayi-koyu transition-transform group-hover:translate-x-1">→</span>
+      </div>
+    </a>
+    <!-- 5. Saç bakımı -->
+    <a href="#" class="group w-[62vw] shrink-0 snap-start sm:w-[40vw] lg:w-auto">
+      <div class="ph ph--sage aspect-[4/5] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Saç bakım ürünü görseli"></div>
+      <div class="mt-3 flex items-center justify-between px-1">
+        <h3 class="text-[15px] font-semibold">Saç bakımı</h3>
+        <span class="text-sm text-adacayi-koyu transition-transform group-hover:translate-x-1">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 5 • ÇOK SATANLAR — 10 Ürün Kartı
+     Ticimax karşılığı: "Ürün Vitrini Modülü" (vitrin tipi: Çok Satanlar)
+     Fiyatlar ve değerlendirme sayıları YER TUTUCUDUR — Ticimax ürün
+     verisinden otomatik gelecektir. Görsel: 1000×1000px (1:1) WebP.
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="cok-satanlar" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+  <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-adacayi-koyu">En Sevilenler</p>
+      <h2 class="font-serif text-3xl font-medium sm:text-4xl">Çok Satanlar</h2>
+    </div>
+    <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-adacayi-koyu hover:underline">
+      Tümünü Gör
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:gap-x-5 xl:grid-cols-5">
+
+    <!-- Ürün 1 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--sage aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Lavantalı kantaron merhemi"></div>
+        <span class="absolute left-3 top-3 rounded-full bg-toprak px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-krem">Çok Satan</span>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Lavantalı kantaron merhemi</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.9 · 132 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺289,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 2 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--sand aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Kuyruk yağlı merhem"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Kuyruk yağlı merhem</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.8 · 96 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺259,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 3 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--cream aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="El-Vücut losyonu"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">El-Vücut losyonu</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.9 · 84 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺329,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 4 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--clay aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Güneş kremi"></div>
+        <span class="absolute left-3 top-3 rounded-full bg-toprak px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-krem">Çok Satan</span>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Güneş kremi</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.7 · 158 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺445,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 5 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--sage aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Dudak balmı renkli"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Dudak balmı renkli</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.8 · 71 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺149,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 6 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--cream aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Losyon deodorant"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Losyon deodorant</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.9 · 112 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺219,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 7 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--sand aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Gece kremi"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Gece kremi</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.8 · 67 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺379,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 8 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--sage aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Centella krem"></div>
+        <span class="absolute left-3 top-3 rounded-full bg-toprak px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-krem">Çok Satan</span>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Centella krem</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.9 · 143 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺398,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 9 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--clay aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Leke kremi"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Leke kremi</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.7 · 89 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺359,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+    <!-- Ürün 10 -->
+    <article class="group flex flex-col">
+      <a href="#" class="relative block">
+        <div class="ph ph--sand aspect-square rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Saç parfümü"></div>
+      </a>
+      <h3 class="mt-3 text-[15px] font-medium leading-snug"><a href="#">Saç parfümü</a></h3>
+      <p class="mt-1 text-xs text-komur/60"><span class="text-toprak">★★★★★</span> 4.8 · 58 değerlendirme</p>
+      <p class="mt-1.5 text-[15px] font-bold">₺269,00</p>
+      <button class="mt-3 rounded-xl border border-komur/25 py-2.5 text-[13px] font-semibold transition-colors hover:border-adacayi hover:bg-adacayi hover:text-krem">Sepete Ekle</button>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 6 • ÖZEL PARFÜM & SPREY — İmza Koleksiyon
+     Ticimax karşılığı: "HTML / Özel Alan Modülü" veya banner + ürün
+     vitrini kombinasyonu. Görseller: 900×1200px (3:4).
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="parfum-sprey" class="bg-adacayi-acik">
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[5fr,7fr] lg:items-center lg:gap-16 lg:py-24">
+
+    <!-- Editoryal sütun -->
+    <div>
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-adacayi-koyu">İmza Koleksiyon</p>
+      <h2 class="font-serif text-3xl font-medium leading-tight sm:text-4xl">Ruh Hâlinize Eşlik Eden Kokular</h2>
+      <p class="mt-4 max-w-md text-[15px] leading-relaxed text-komur/75">
+        Her biri elde, küçük partiler hâlinde hazırlanan imza kokularımız; isimlerini eski dilin
+        en zarif kelimelerinden alır. Sentetik sabitleyici yok — sadece bitki, çiçek ve zaman.
+      </p>
+      <a href="#" class="mt-7 inline-flex items-center justify-center rounded-xl bg-adacayi px-8 py-3.5 text-[15px] font-semibold text-krem transition-colors hover:bg-adacayi-koyu">
+        Koleksiyonu İncele
+      </a>
+    </div>
+
+    <!-- 4 imza ürün -->
+    <div class="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+      <a href="#" class="group">
+        <div class="ph ph--clay aspect-[3/4] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="İnşirah doğal parfüm"></div>
+        <h3 class="mt-3 font-serif text-lg">İnşirah</h3>
+        <p class="mt-0.5 text-xs text-komur/60">Ferahlatan çiçeksi notalar</p>
+        <span class="mt-1 inline-block text-xs font-semibold text-adacayi-koyu group-hover:underline">İncele →</span>
+      </a>
+      <a href="#" class="group">
+        <div class="ph ph--sage aspect-[3/4] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Nevbahar doğal parfüm"></div>
+        <h3 class="mt-3 font-serif text-lg">Nevbahar</h3>
+        <p class="mt-0.5 text-xs text-komur/60">Bahar bahçesi tazeliği</p>
+        <span class="mt-1 inline-block text-xs font-semibold text-adacayi-koyu group-hover:underline">İncele →</span>
+      </a>
+      <a href="#" class="group">
+        <div class="ph ph--sand aspect-[3/4] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Dilfiruz doğal parfüm"></div>
+        <h3 class="mt-3 font-serif text-lg">Dilfiruz</h3>
+        <p class="mt-0.5 text-xs text-komur/60">Sıcak, baharatlı derinlik</p>
+        <span class="mt-1 inline-block text-xs font-semibold text-adacayi-koyu group-hover:underline">İncele →</span>
+      </a>
+      <a href="#" class="group">
+        <div class="ph ph--cream aspect-[3/4] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Akar spreyi"></div>
+        <h3 class="mt-3 font-serif text-lg">Akar spreyi</h3>
+        <p class="mt-0.5 text-xs text-komur/60">Ev &amp; tekstil ferahlığı</p>
+        <span class="mt-1 inline-block text-xs font-semibold text-adacayi-koyu group-hover:underline">İncele →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 7 • BLOG — Doğal Bakım Günlüğü
+     Ticimax karşılığı: "Blog Modülü" (son 3 yazı otomatik listelenir)
+     Görseller: 1200×750px (16:10).
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="blog" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+  <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-adacayi-koyu">Blog</p>
+      <h2 class="font-serif text-3xl font-medium sm:text-4xl">Doğal Bakım Günlüğü</h2>
+    </div>
+    <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-adacayi-koyu hover:underline">
+      Tüm Yazılar
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <div class="grid gap-8 md:grid-cols-3">
+    <article class="group">
+      <a href="#" class="block">
+        <div class="ph ph--sage aspect-[16/10] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Hidrosol şişeleri"></div>
+      </a>
+      <p class="mt-4 text-[11px] font-semibold uppercase tracking-widest text-adacayi-koyu">Rehber</p>
+      <h3 class="mt-1.5 font-serif text-xl leading-snug"><a href="#" class="hover:text-adacayi-koyu">Hidrosol Nedir, Nasıl Kullanılır?</a></h3>
+      <p class="mt-2 text-sm leading-relaxed text-komur/70">Gül suyundan biberiye hidrosolüne: toniklerden farkı, cilt tipinize göre seçimi ve günlük rutine ekleme yolları.</p>
+      <a href="#" class="mt-3 inline-block text-sm font-semibold text-adacayi-koyu hover:underline">Devamını Oku →</a>
+    </article>
+
+    <article class="group">
+      <a href="#" class="block">
+        <div class="ph ph--sand aspect-[16/10] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Cilt bakım rutini ürünleri"></div>
+      </a>
+      <p class="mt-4 text-[11px] font-semibold uppercase tracking-widest text-adacayi-koyu">Cilt Bakımı</p>
+      <h3 class="mt-1.5 font-serif text-xl leading-snug"><a href="#" class="hover:text-adacayi-koyu">Cilt Tipinize Göre Doğal Bakım Rutini</a></h3>
+      <p class="mt-2 text-sm leading-relaxed text-komur/70">Kuru, karma ve hassas ciltler için sabah-akşam adımları; hangi doğal içerik hangi ihtiyaca iyi gelir?</p>
+      <a href="#" class="mt-3 inline-block text-sm font-semibold text-adacayi-koyu hover:underline">Devamını Oku →</a>
+    </article>
+
+    <article class="group">
+      <a href="#" class="block">
+        <div class="ph ph--clay aspect-[16/10] rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="Kantaron çiçeği ve yağı"></div>
+      </a>
+      <p class="mt-4 text-[11px] font-semibold uppercase tracking-widest text-adacayi-koyu">Atölyeden</p>
+      <h3 class="mt-1.5 font-serif text-xl leading-snug"><a href="#" class="hover:text-adacayi-koyu">Kantaron Yağının Hikâyesi: Tarladan Kavanoza</a></h3>
+      <p class="mt-2 text-sm leading-relaxed text-komur/70">Güneşte demlenen kantaron çiçeklerinin merheme dönüşen yolculuğu ve küçük parti üretimin ardındaki emek.</p>
+      <a href="#" class="mt-3 inline-block text-sm font-semibold text-adacayi-koyu hover:underline">Devamını Oku →</a>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MODÜL 8 • FOOTER — Bülten + Linkler + İletişim
+     Ticimax karşılığı: Footer şablonu + "E-Bülten Modülü"
+     ══════════════════════════════════════════════════════════════════ -->
+<footer id="footer">
+
+  <!-- Bülten bandı -->
+  <div class="bg-adacayi text-krem">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-12 text-center sm:px-6 lg:flex-row lg:justify-between lg:text-left">
+      <div>
+        <h2 class="font-serif text-2xl font-medium sm:text-3xl">İlk siparişinize %10 indirim</h2>
+        <p class="mt-1.5 text-sm text-krem/85">Bültene katılın, <strong class="tracking-widest">SARE10</strong> kodu ve doğal bakım ipuçları e-postanıza gelsin.</p>
+      </div>
+      <form class="flex w-full max-w-md gap-2" action="#" method="post">
+        <label for="bulten-eposta" class="sr-only">E-posta adresiniz</label>
+        <input id="bulten-eposta" type="email" required placeholder="E-posta adresiniz"
+               class="w-full rounded-xl border-0 bg-krem px-4 py-3 text-sm text-komur placeholder:text-komur/50 focus:outline-none focus:ring-2 focus:ring-toprak">
+        <button type="submit" class="shrink-0 rounded-xl bg-komur px-6 py-3 text-sm font-semibold text-krem transition-colors hover:bg-toprak">Katıl</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ana footer -->
+  <div class="bg-komur text-krem/80">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+
+      <div>
+        <p class="font-serif text-lg tracking-[0.18em] text-krem">YEGANE<span class="text-adacayi">NATURAL</span></p>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed">Tamamen el yapımı, doğal içerikli kozmetik ve aromaterapi ürünleri. Küçük partilerle, sevgiyle üretilir.</p>
+        <div class="mt-5 flex gap-3">
+          <a href="#" aria-label="Instagram" class="rounded-full border border-krem/25 p-2.5 transition-colors hover:border-adacayi hover:text-adacayi">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="WhatsApp" class="rounded-full border border-krem/25 p-2.5 transition-colors hover:border-adacayi hover:text-adacayi">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c.5 3 3.5 6 6.5 6.5l1-2-2.2-.9-1 .9c-1-.5-1.8-1.3-2.3-2.3l.9-1L11 7.5Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer kategoriler">
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-krem">Kategoriler</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#" class="hover:text-adacayi">Cilt bakımı</a></li>
+          <li><a href="#" class="hover:text-adacayi">Vücut bakımı</a></li>
+          <li><a href="#" class="hover:text-adacayi">Anne-bebek ürünleri</a></li>
+          <li><a href="#" class="hover:text-adacayi">Hidrosoller / Tonikler</a></li>
+          <li><a href="#" class="hover:text-adacayi">Doğal Parfümler</a></li>
+          <li><a href="#" class="hover:text-adacayi">Merhemler ve balsamlar</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer kurumsal">
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-krem">Kurumsal</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#" class="hover:text-adacayi">Hakkımızda</a></li>
+          <li><a href="#" class="hover:text-adacayi">Sıkça Sorulan Sorular</a></li>
+          <li><a href="#" class="hover:text-adacayi">Kargo &amp; İade</a></li>
+          <li><a href="#" class="hover:text-adacayi">Blog</a></li>
+          <li><a href="#" class="hover:text-adacayi">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-krem">İletişim</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>WhatsApp: <a href="#" class="hover:text-adacayi">0 (5xx) xxx xx xx</a></li>
+          <li>E-posta: <a href="#" class="hover:text-adacayi">info@yeganenatural.com</a></li>
+          <li class="pt-2 text-krem/60">Siparişler Salı ve Perşembe günleri kargoya verilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Alt çizgi -->
+    <div class="border-t border-krem/15">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-krem/60 sm:px-6 md:flex-row">
+        <p>© <span id="yil">2026</span> YEGANENATURAL — Tüm hakları saklıdır.</p>
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-adacayi">KVKK Aydınlatma Metni</a>
+          <a href="#" class="hover:text-adacayi">Mesafeli Satış Sözleşmesi</a>
+        </div>
+        <p>Güvenli ödeme: iyzico · Visa · Mastercard · Troy</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobil menü aç/kapa
+  const menuBtn  = document.getElementById('menu-btn');
+  const mobilMenu = document.getElementById('mobil-menu');
+  menuBtn.addEventListener('click', () => {
+    const acik = mobilMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(acik));
+    menuBtn.setAttribute('aria-label', acik ? 'Menüyü kapat' : 'Menüyü aç');
+  });
+
+  // Footer yılı
+  document.getElementById('yil').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
