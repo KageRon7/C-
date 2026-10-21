@@ -1,52 +1,43 @@
-# Yegane Natural — Tek Sayfalık E-Ticaret Vitrini
+# Yegane Natural — Single-Page Storefront
 
-Instagram'da hizmet veren **Yegane Natural** markası için React ile geliştirilmiş,
-mobil öncelikli, tek sayfalık vitrin sitesi. Marka; gıda mühendisi formülleriyle
-hazırlanan, Sağlık Bakanlığı bildirimli holistik aromaterapi ve doğal bakım
-ürünleri (dermokozmetik) sunar. Sepet veya ödeme altyapısı yoktur; tüm siparişler
-her ürün kartındaki **"WhatsApp'tan Sipariş Ver"** butonuyla, ürün adını içeren
-hazır mesajla WhatsApp üzerinden alınır.
+A mobile-first, single-page storefront built with React for **Yegane Natural**, a natural skincare and aromatherapy brand that sells through Instagram. There is no cart or checkout: every product card has an **"Order on WhatsApp"** button that opens a chat with a pre-filled message naming the product.
 
-## Özellikler
+Built as a freelance project for a real client.
 
-- **React + lucide-react** ile bileşen tabanlı tek sayfa uygulaması
-- Her ürün için dinamik `wa.me` linki:
-  `https://wa.me/905555555555?text=Merhaba, [Ürün Adı] isimli ürün hakkında bilgi almak ve sipariş vermek istiyorum.`
-- Aydınlık ve ferah tek tema: kırık beyaz/açık krem zemin, antrasit metin,
-  amber şişe ve soft adaçayı yeşili vurgular; başlıklarda Cormorant Garamond
-  (serif), metinlerde Figtree (sans-serif) — fontlar Türkçe karakter desteğiyle
-  (latin-ext) data-URI olarak gömülüdür, CDN gerekmez
-- Tamamen responsive: tek kolon mobil → 3 kolonlu masaüstü grid
-- Çıktı **tek bir HTML dosyasıdır** — sunucu, framework veya CDN olmadan
-  herhangi bir statik hosta yüklenebilir
+## Features
 
-## Kullanım
+- Component-based single-page app with **React** and **lucide-react** icons
+- A dynamic `wa.me` link per product, e.g.
+  `https://wa.me/90XXXXXXXXXX?text=Merhaba, [Product name] isimli ürün hakkında bilgi almak ve sipariş vermek istiyorum.`
+  (the message stays in Turkish because the customers are Turkish)
+- One light, airy theme: off-white and cream background, charcoal text, amber-bottle and soft sage accents; Cormorant Garamond for headings and Figtree for body text
+- Fonts embedded as data URIs with Turkish character support (latin-ext), so no CDN is needed
+- Fully responsive: one column on mobile, a three-column grid on desktop
+- The build output is **a single HTML file** that runs on any static host, with no server, framework or CDN
+
+## Build
 
 ```bash
 npm install
-npm run build     # dist/index.html ve dist/artifact.html üretir
+npm run build     # writes dist/index.html and dist/artifact.html
 ```
 
-- `dist/index.html` — tarayıcıda doğrudan açılabilen, kendi kendine yeten site
-- `dist/artifact.html` — `<head>/<body>` iskeletini kendisi ekleyen ortamlar için
-  gövde parçası (ör. Claude Artifacts)
+- `dist/index.html` — the self-contained site; open it directly in a browser
+- `dist/artifact.html` — body-only version for hosts that add their own `<head>` and `<body>`
 
-Fontları yeniden indirmek gerekirse: `npm run fonts` (`src/fonts.css` dosyasını üretir).
+To download the fonts again: `npm run fonts` (regenerates `src/fonts.css`).
 
-## Özelleştirme
+## Customising
 
-| Ne | Nerede |
+| What | Where |
 |---|---|
-| WhatsApp numarası | `src/products.js` → `PHONE` (uluslararası format, `90...`) |
-| Ürünler, fiyatlar, açıklamalar | `src/products.js` → `products` dizisi |
-| Instagram hesabı | `src/products.js` → `INSTAGRAM_URL`, `INSTAGRAM_HANDLE` |
-| Renk paleti | `src/styles.css` → `:root` içindeki CSS değişkenleri |
+| WhatsApp number | `src/products.js` → `PHONE` (international format, `90...`) |
+| Products, prices, descriptions | `src/products.js` → `products` array |
+| Instagram account | `src/products.js` → `INSTAGRAM_URL`, `INSTAGRAM_HANDLE` |
+| Colour palette | `src/styles.css` → CSS variables in `:root` |
 
-Değişiklikten sonra `npm run build` çalıştırıp `dist/index.html` dosyasını yeniden
-yayınlamak yeterlidir.
+After a change, run `npm run build` and republish `dist/index.html`.
 
-## Ticimax Ana Sayfa Mimarisi
+## Next step: full e-commerce homepage
 
-Markanın Ticimax altyapısına taşınacak tam kapsamlı e-ticaret ana sayfası için
-hazırlanan wireframe planı, stil rehberi ve modüler Tailwind iskeleti
-[`ticimax/`](ticimax/README.md) klasöründedir.
+The brand is moving to the Ticimax e-commerce platform. The [`ticimax/`](ticimax/README.md) folder holds the homepage plan prepared for that move: a conversion-focused wireframe, a style guide and a modular Tailwind CSS skeleton.

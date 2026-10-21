@@ -1,50 +1,37 @@
-# YEGANENATURAL — Ticimax Ana Sayfa Mimarisi
+# YEGANENATURAL — Ticimax Homepage Architecture
 
-El yapımı doğal kozmetik / aromaterapi markası **YEGANENATURAL** için hazırlanan,
-CRO (dönüşüm oranı optimizasyonu) odaklı ana sayfa mimarisi ve kod iskeleti.
-Referans tarz: Rosece, Homemade Aromaterapi, Atölyeka — minimalist, organik,
-bol beyaz alanlı, botanik hissiyat. **Mor renk kullanılmaz.**
+Homepage architecture and code skeleton for **YEGANENATURAL**, a handmade natural cosmetics and aromatherapy brand, designed around conversion rate optimisation (CRO). Reference style: Rosece, Homemade Aromaterapi, Atölyeka — minimalist, organic, generous white space, a botanical feel. **No purple** in the palette.
 
-## Dosyalar
+## Files
 
-| Dosya | İçerik |
+| File | Contents |
 |---|---|
-| [`index.html`](index.html) | Ana sayfanın Tailwind CSS ile yazılmış modüler iskeleti (8 bağımsız bölüm) |
-| [`docs/wireframe-plani.md`](docs/wireframe-plani.md) | Bölüm bölüm CRO odaklı UI/UX yerleşim planı |
-| [`docs/stil-rehberi.md`](docs/stil-rehberi.md) | Renk paleti (4 HEX), tipografi, bileşen ve görsel kuralları |
+| [`index.html`](index.html) | Modular homepage skeleton in Tailwind CSS (8 independent sections) |
+| [`docs/wireframe-plani.md`](docs/wireframe-plani.md) | Section-by-section, CRO-focused UI/UX layout plan (in Turkish, for the client) |
+| [`docs/stil-rehberi.md`](docs/stil-rehberi.md) | Colour palette (4 hex values), typography, component and imagery rules (in Turkish, for the client) |
 
-## Önizleme
+## Preview
 
-`index.html` dosyasını tarayıcıda açmanız yeterli — fontlar Google Fonts'tan,
-Tailwind ise Play CDN'den yüklenir; başka kurulum gerekmez. Tüm görseller şimdilik
-paletten üretilmiş zarif yer tutuculardır (`.ph` sınıfı); gerçek görseller hazır
-olduğunda bu `div`'leri `<img>` etiketiyle değiştirmeniz yeterlidir.
+Open `index.html` in a browser; nothing else to install. Fonts load from Google Fonts and Tailwind from its Play CDN. Images are palette-coloured placeholders for now (`.ph` class); replace those `div`s with `<img>` tags once the real photos are ready.
 
-## Ticimax Entegrasyon Haritası
+## Ticimax integration map
 
-`index.html` içindeki her bölüm, büyük yorum başlıklarıyla (MODÜL 1…8) ayrılmıştır
-ve Ticimax panelindeki bir modüle karşılık gelir:
+Each section in `index.html` is separated by a large comment header (MODULE 1…8) and maps to a module in the Ticimax admin panel:
 
-| # | Bölüm (`id`) | Ticimax karşılığı |
+| # | Section (`id`) | Ticimax module |
 |---|---|---|
-| 1 | `#topbar` | Kayan Yazı / Duyuru Modülü |
-| 2 | `#header` | Header şablonu + Menü Yönetimi (8 kategori birebir tanımlanmalı) |
-| 3 | `#hero` | Banner / Slider Modülü (tam genişlik) + güven şeridi (HTML alanı) |
-| 4 | `#kategori-vitrini` | Kategori Banner / Vitrin Modülü (5 blok, sıra sabit) |
-| 5 | `#cok-satanlar` | Ürün Vitrini Modülü — vitrin tipi "Çok Satanlar", 10 ürün elle atanır |
-| 6 | `#parfum-sprey` | HTML / Özel Alan Modülü (İnşirah, Nevbahar, Dilfiruz, Akar spreyi) |
-| 7 | `#blog` | Blog Modülü (son 3 yazı) |
-| 8 | `#footer` | Footer şablonu + E-Bülten Modülü |
+| 1 | `#topbar` | Scrolling text / announcement module |
+| 2 | `#header` | Header template + menu management (8 categories, defined one to one) |
+| 3 | `#hero` | Full-width banner / slider module + trust strip (HTML area) |
+| 4 | `#kategori-vitrini` | Category banner / showcase module (5 blocks, fixed order) |
+| 5 | `#cok-satanlar` | Product showcase module, type "Best sellers", 10 products assigned by hand |
+| 6 | `#parfum-sprey` | HTML / custom area module (İnşirah, Nevbahar, Dilfiruz, Akar sprays) |
+| 7 | `#blog` | Blog module (latest 3 posts) |
+| 8 | `#footer` | Footer template + newsletter module |
 
-### Entegrasyon notları
+### Integration notes
 
-- **CSS:** `<style>` bloğundaki özel kurallar (marquee, placeholder) Ticimax'ta
-  "Özel CSS" alanına taşınabilir.
-- **Üretim için Tailwind:** Play CDN yalnızca geliştirme/önizleme içindir.
-  Canlıda ya derlenmiş tek CSS dosyası kullanın
-  (`npx tailwindcss -i input.css -o yegane.css --minify` ile üretilir ve
-  Ticimax tema dosyalarına eklenir) ya da sınıfları temanın kendi CSS'ine çevirin.
-- **Yer tutucu veriler:** Ürün fiyatları, yıldız puanları ve değerlendirme sayıları
-  örnektir; Ticimax ürün verisinden dinamik gelecektir.
-- **Görsel boyutları:** Hero 2400×1200, kategori 800×1000 (4:5), ürün 1000×1000 (1:1),
-  imza koleksiyon 900×1200 (3:4), blog 1200×750 (16:10). Tümü WebP, hero dışında lazy-load.
+- **CSS:** the custom rules in the `<style>` block (marquee, placeholders) can move to Ticimax's "Custom CSS" field.
+- **Tailwind in production:** the Play CDN is for development and preview only. In production, either use one compiled CSS file (`npx tailwindcss -i input.css -o yegane.css --minify`, added to the Ticimax theme files) or convert the classes into the theme's own CSS.
+- **Placeholder data:** product prices, star ratings and review counts are examples; they will come from Ticimax product data.
+- **Image sizes:** hero 2400×1200, category 800×1000 (4:5), product 1000×1000 (1:1), signature collection 900×1200 (3:4), blog 1200×750 (16:10). All WebP, lazy-loaded except the hero.
